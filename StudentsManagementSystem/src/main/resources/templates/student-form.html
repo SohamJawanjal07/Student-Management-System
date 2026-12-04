@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Form</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            width: 400px;
+            margin: 40px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 7px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        .save-btn {
+            width: 100%;
+            background: #28a745;
+            color: white;
+            padding: 12px;
+            margin-top: 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .back-btn {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            color: #007bff;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2 th:text="${student.id == 0 ? 'Add Student' : 'Update Student'}">
+            Student Form
+        </h2>
+
+        <form th:action="@{/students/save}"
+              th:object="${student}"
+              method="post">
+
+            <input type="hidden" th:field="*{id}">
+
+            <label>First Name</label>
+            <input type="text"
+                   th:field="*{firstName}"
+                   placeholder="Enter First Name"
+                   required>
+
+            <label>Last Name</label>
+            <input type="text"
+                   th:field="*{lastName}"
+                   placeholder="Enter Last Name"
+                   required>
+
+            <label>Email</label>
+            <input type="email"
+                   th:field="*{email}"
+                   placeholder="Enter Email"
+                   required>
+
+            <button type="submit"
+                    class="save-btn"
+                    th:text="${student.id == 0 ? 'Add Student' : 'Update Student'}">
+                Save Student
+            </button>
+
+        </form>
+
+        <a href="/" class="back-btn">Back to Student List</a>
+
+    </div>
+
+</body>
+</html>
